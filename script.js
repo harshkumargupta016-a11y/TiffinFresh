@@ -633,10 +633,10 @@ if (contactForm && contactFeedback) {
       return;
     }
 
-    // Honest fallback when no backend / Web3Forms key is configured
+    // Customer-friendly fallback when no email backend is configured
     contactFeedback.textContent =
-      'Details validated! No email backend is connected yet (add your free Web3Forms key in data.js to enable direct email). Send your message instantly via WhatsApp or your Email app below:';
-    contactFeedback.className = 'form-feedback info';
+      'Your enquiry is ready! Choose WhatsApp or your Email app below to send your message directly to TiffinFresh:';
+    contactFeedback.className = 'form-feedback success';
     if (contactFallbackWa) contactFallbackWa.href = waHref;
     if (contactFallbackMail) contactFallbackMail.href = mailHref;
     if (contactFallbackActions) contactFallbackActions.hidden = false;
