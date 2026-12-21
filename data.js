@@ -10,7 +10,7 @@ window.TIFFIN_DATA = {
   // Configurable Business Contact & Form Settings (replace placeholders with your verified details)
   whatsappNumber: '919334793772',
   businessPhoneDisplay: '+91 93347 93772',
-  businessEmail: 'contact@yourdomain.com',
+  businessEmail: 'harsh.kumargupta016@gmail.com',
   businessAddress: 'Your Kitchen Address, City (Update in data.js)',
   workingHours: 'Lunch & Dinner Slots Available (Confirm timings with TiffinFresh)',
   // Paste your free Web3Forms access key from https://web3forms.com to enable direct email delivery:
