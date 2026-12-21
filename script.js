@@ -2,10 +2,21 @@
    TiffinFresh Interactive Scripts (Vanilla JS)
    ========================================================= */
 
-const DATA = window.TIFFIN_DATA || { whatsappNumber: '919334793772', menuItems: [], subscriptionPlans: [] };
+const BASE_DATA = window.TIFFIN_DATA || { whatsappNumber: '919334793772', menuItems: [], subscriptionPlans: [], siteContent: {} };
+let savedOverrides = {};
+try {
+  savedOverrides = JSON.parse(localStorage.getItem('tiffinfresh_site_data') || '{}');
+} catch {
+  savedOverrides = {};
+}
+const DATA = {
+  ...BASE_DATA,
+  ...savedOverrides,
+  siteContent: { ...(BASE_DATA.siteContent || {}), ...(savedOverrides.siteContent || {}) }
+};
 const WHATSAPP_NUMBER = DATA.whatsappNumber || '919334793772';
 
-// Sync configurable business contact details & WhatsApp links across the page
+// Sync configurable business contact details, editable site content & WhatsApp links
 function syncBusinessContactUI() {
   const phoneEl = document.getElementById('contactPhoneText');
   const emailEl = document.getElementById('contactEmailText');
@@ -16,6 +27,29 @@ function syncBusinessContactUI() {
   if (emailEl && DATA.businessEmail) emailEl.textContent = DATA.businessEmail;
   if (addressEl && DATA.businessAddress) addressEl.textContent = DATA.businessAddress;
   if (hoursEl && DATA.workingHours) hoursEl.textContent = DATA.workingHours;
+
+  if (DATA.siteContent) {
+    const annEl = document.getElementById('announcementText');
+    const kickerEl = document.querySelector('.hero .hero-kicker');
+    const heroSubEl = document.querySelector('.hero-subtitle');
+    const specNameEl = document.querySelector('.special-name');
+    const specDescEl = document.querySelector('.special-desc');
+    const specPriceEl = document.querySelector('.special-price');
+    const specImgEl = document.querySelector('.special-image-wrap img');
+    const specBtnEl = document.querySelector('.special-footer .add-to-cart-btn');
+
+    if (annEl && DATA.siteContent.announcement) annEl.innerHTML = `<span aria-hidden="true">🌿</span> ${DATA.siteContent.announcement}`;
+    if (kickerEl && DATA.siteContent.heroKicker) kickerEl.textContent = DATA.siteContent.heroKicker;
+    if (heroSubEl && DATA.siteContent.heroSubtitle) heroSubEl.textContent = DATA.siteContent.heroSubtitle;
+    if (specNameEl && DATA.siteContent.specialName) specNameEl.textContent = DATA.siteContent.specialName;
+    if (specDescEl && DATA.siteContent.specialDesc) specDescEl.textContent = DATA.siteContent.specialDesc;
+    if (specPriceEl && DATA.siteContent.specialPrice) specPriceEl.textContent = `₹${DATA.siteContent.specialPrice}`;
+    if (specImgEl && DATA.siteContent.specialImage) specImgEl.src = DATA.siteContent.specialImage;
+    if (specBtnEl && DATA.siteContent.specialName && DATA.siteContent.specialPrice) {
+      specBtnEl.dataset.name = `${DATA.siteContent.specialName} Thali`;
+      specBtnEl.dataset.price = String(DATA.siteContent.specialPrice);
+    }
+  }
 
   document.querySelectorAll('a[href*="wa.me/"]').forEach((anchor) => {
     anchor.href = anchor.href.replace(/wa\.me\/\d+/, `wa.me/${WHATSAPP_NUMBER}`);
@@ -57,39 +91,37 @@ function showToast(message) {
   }, 2600);
 }
 
-// 3. Cart Management & WhatsApp Checkout
-const cartDrawer = document.getElementById('cartDrawer');
-const cartBackdrop = document.getElementById('cartBackdrop');
-const openCartBtn = document.getElementById('openCartBtn');
-const closeCartBtn = document.getElementById('closeCartBtn');
+// 3. Inline Order / Cart Management & WhatsApp Checkout
 const cartCountEl = document.getElementById('cartCount');
+const navCartCountEl = document.getElementById('navCartCount');
+const mobileCartCountEl = document.getElementById('mobileCartCount');
 const cartItemsContainer = document.getElementById('cartItemsContainer');
 const cartTotalEl = document.getElementById('cartTotal');
 const checkoutWhatsAppBtn = document.getElementById('checkoutWhatsAppBtn');
+const clearCartBtn = document.getElementById('clearCartBtn');
 
 let cart = [];
 
-function toggleCart(open) {
-  if (!cartDrawer || !cartBackdrop) return;
-  cartDrawer.classList.toggle('open', open);
-  cartDrawer.setAttribute('aria-hidden', String(!open));
-  cartBackdrop.hidden = !open;
+if (clearCartBtn) {
+  clearCartBtn.addEventListener('click', () => {
+    cart = [];
+    renderCart();
+    showToast('Order cleared');
+  });
 }
-
-if (openCartBtn) openCartBtn.addEventListener('click', () => toggleCart(true));
-if (closeCartBtn) closeCartBtn.addEventListener('click', () => toggleCart(false));
-if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
 
 function renderCart() {
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   if (cartCountEl) cartCountEl.textContent = String(totalQty);
+  if (navCartCountEl) navCartCountEl.textContent = String(totalQty);
+  if (mobileCartCountEl) mobileCartCountEl.textContent = String(totalQty);
   if (cartTotalEl) cartTotalEl.textContent = `₹${totalAmount}`;
   if (!cartItemsContainer) return;
 
   if (cart.length === 0) {
-    cartItemsContainer.innerHTML = '<p class="cart-empty">Your cart is empty. Add a special meal to get started!</p>';
+    cartItemsContainer.innerHTML = '<p class="cart-empty">Your order is empty. Click "Add to Cart" on any dish above to add it here.</p>';
     return;
   }
 

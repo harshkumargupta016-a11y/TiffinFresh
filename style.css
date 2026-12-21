@@ -1869,3 +1869,59 @@ ul {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
 }
+
+
+/* =========================================================
+   Inline Order Summary Card (Main Body)
+   ========================================================= */
+.inline-order-card {
+  margin-top: 32px;
+  background-color: var(--white);
+  border: 2px solid var(--green);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.inline-order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.inline-order-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--green);
+}
+
+.inline-order-body {
+  padding: 18px 0;
+  display: grid;
+  gap: 12px;
+}
+
+.inline-order-body .cart-empty {
+  margin-top: 0;
+  padding: 14px 0;
+}
+
+.inline-order-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.inline-order-footer .cart-total-row {
+  margin-bottom: 0;
+  gap: 14px;
+  font-size: 1.15rem;
+}

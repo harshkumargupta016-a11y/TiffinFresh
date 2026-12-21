@@ -46,17 +46,12 @@
   <!-- 1. Top Announcement Bar -->
   <div class="announcement-bar" role="region" aria-label="Promotions">
     <div class="container announcement-inner">
-      <p class="announcement-text">
+      <p class="announcement-text" id="announcementText">
         <span aria-hidden="true">🌿</span>
         Free Delivery on orders above <strong>₹499</strong> &nbsp;|&nbsp; Fresh &amp; Homemade Meals
       </p>
       <div class="announcement-actions">
         <a href="#contact" class="announcement-link">Contact Us</a>
-        <button type="button" class="cart-pill" id="openCartBtn" aria-label="Open cart">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <span>Cart</span>
-          <span class="cart-count" id="cartCount">0</span>
-        </button>
       </div>
     </div>
   </div>
@@ -82,10 +77,11 @@
         <a href="#reviews" class="nav-link">Reviews</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="#contact" class="nav-link">Contact</a>
+        <a href="#order-cart" class="nav-link nav-cart-link">Cart (<span id="navCartCount">0</span>)</a>
       </nav>
 
       <div class="nav-cta-wrap">
-        <a href="#plans" class="btn btn-orange btn-sm">Order Now <span aria-hidden="true">→</span></a>
+        <a href="#order-cart" class="btn btn-orange btn-sm">Order Now <span aria-hidden="true">→</span></a>
         <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
           <span></span>
           <span></span>
@@ -103,6 +99,7 @@
       <a href="#reviews" class="mobile-link">Reviews</a>
       <a href="#faq" class="mobile-link">FAQ</a>
       <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#order-cart" class="mobile-link">Cart (<span id="mobileCartCount">0</span>)</a>
       <a href="https://wa.me/919334793772?text=Hi%20TiffinFresh!%20I%20would%20like%20to%20order%20a%20tiffin." target="_blank" rel="noopener noreferrer" class="btn btn-green mobile-wa-btn">Order on WhatsApp</a>
     </div>
   </header>
@@ -265,6 +262,29 @@
         </div>
 
         <p class="disclaimer-note menu-disclaimer">* Sample menu &amp; prices are for reference. Final rates and daily availability must be confirmed by TiffinFresh.</p>
+
+        <!-- Inline Order / Cart Panel in Main Body -->
+        <div class="inline-order-card reveal" id="order-cart" aria-label="Your Tiffin Order">
+          <div class="inline-order-header">
+            <div>
+              <h3>Your Tiffin Order (<span id="cartCount">0</span> items)</h3>
+              <p class="section-subtitle">Review your selected meals and send your order directly on WhatsApp.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="clearCartBtn">Clear Order</button>
+          </div>
+
+          <div class="inline-order-body" id="cartItemsContainer">
+            <p class="cart-empty">Your order is empty. Click "Add to Cart" on any dish above to add it here.</p>
+          </div>
+
+          <div class="inline-order-footer">
+            <div class="cart-total-row">
+              <span>Estimated Total</span>
+              <strong id="cartTotal">₹0</strong>
+            </div>
+            <button type="button" class="btn btn-green" id="checkoutWhatsAppBtn">Order Cart on WhatsApp →</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -577,6 +597,7 @@
           <li><a href="#contact">Contact Us</a></li>
           <li><a href="#about">Our Kitchen</a></li>
           <li><a href="#plans">Subscription Policy</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
         </ul>
       </div>
 
@@ -599,25 +620,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Slide-over Cart Drawer -->
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Your Tiffin Cart">
-    <div class="cart-drawer-header">
-      <h3>Your Tiffin Cart</h3>
-      <button type="button" class="close-cart-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
-    </div>
-    <div class="cart-drawer-body" id="cartItemsContainer">
-      <p class="cart-empty">Your cart is empty. Add a special meal to get started!</p>
-    </div>
-    <div class="cart-drawer-footer">
-      <div class="cart-total-row">
-        <span>Total</span>
-        <strong id="cartTotal">₹0</strong>
-      </div>
-      <button type="button" class="btn btn-green btn-full" id="checkoutWhatsAppBtn">Order Cart on WhatsApp →</button>
-    </div>
-  </aside>
-  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
 
   <!-- Floating WhatsApp Action Button -->
   <a href="https://wa.me/919334793772?text=Hi%20TiffinFresh!%20I%20would%20like%20to%20order%20a%20tiffin." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat with TiffinFresh on WhatsApp">

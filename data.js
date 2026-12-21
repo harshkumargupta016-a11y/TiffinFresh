@@ -16,6 +16,15 @@ window.TIFFIN_DATA = {
   // Paste your free Web3Forms access key from https://web3forms.com to enable direct email delivery:
   web3formsAccessKey: '',
 
+  siteContent: {
+    announcement: 'Free Delivery on orders above ₹499 | Fresh & Homemade Meals',
+    heroKicker: 'Freshly Cooked Every Morning',
+    heroSubtitle: 'Fresh, homemade tiffin delivered straight to your doorstep. Balanced nutrition, zero preservatives, and authentic Indian warmth in every meal.',
+    specialName: 'Paneer Butter Masala',
+    specialDesc: 'Rich and creamy cottage cheese simmered in slow-cooked butter tomato gravy, served with 3 phulkas & jeera rice.',
+    specialPrice: 120
+  },
+
   menuItems: [
     {
       id: 'paneer-butter-masala-thali',
